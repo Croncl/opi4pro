@@ -1,0 +1,3 @@
+{"id": "1", "papel": "classificar", "prompt": "Classifique como spam ou não: Ganhe um prêmio agora!"}
+{"id": "2", "papel": "resumo", "prompt": "Resuma em uma frase: O Orange Pi 4 Pro usa o SoC Allwinner A733."}
+{"id": "3", "papel": "codigo", "prompt": "Escreva uma função Python que some uma lista."}
