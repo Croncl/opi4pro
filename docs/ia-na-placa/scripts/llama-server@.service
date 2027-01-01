@@ -1,0 +1,26 @@
+# Serviço do llama-server, um por modelo.
+#
+# Instalação:
+#   sudo cp llama-server@.service /etc/systemd/system/
+#   sudo mkdir -p /etc/llama
+#   sudo cp exemplo.env /etc/llama/qwen.env      # um .env por modelo
+#   sudo systemctl enable --now llama-server@qwen
+#
+# O nome depois do @ escolhe o arquivo /etc/llama/<nome>.env.
+
+[Unit]
+Description=llama-server (%i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=/etc/llama/%i.env
+# CPUS vem do .env (ex.: 6,7 para os dois A76); THREADS deve ser igual ao número de núcleos
+ExecStart=/usr/bin/taskset -c ${CPUS} ${LLAMA_BIN} -m ${MODELO} --host ${HOST} --port ${PORT} -t ${THREADS} -c ${CONTEXTO} --mlock $EXTRA
+Restart=on-failure
+RestartSec=5
+User=llama
+Nice=-5
+
+[Install]
+WantedBy=multi-user.target
