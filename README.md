@@ -7,6 +7,7 @@ Coleção de guias, tutoriais e scripts para o **Orange Pi 4 Pro** (Allwinner A7
 | Guia | Descrição |
 |---|---|
 | [Migrando para NVMe](docs/nvme-migration/README.md) | Roteiro completo para rodar o SO no SSD NVMe mantendo `/boot` no SD card |
+| [SSH seguro](docs/ssh-hardening/README.md) | Acesso por SSH só com chave, sem senha e sem login direto do root |
 
 > Novos guias serão adicionados conforme o projeto cresce. Veja [CONTRIBUTING.md](CONTRIBUTING.md) se quiser propor um.
 
